@@ -22,6 +22,10 @@ jobs:
             special-release: default-latest #default = best for PM5, latest = display as latest on GitHub
           - pm-version-major: 5
             php-version-base: "8.5"
+          - pm-version-major: 5
+            php-version-base: "8.6"
+            pm-preview: true #Released as of 19th November 2026
+            runner: windows-2025-vs2026
 
     uses: ./.github/workflows/main-pm-matrix.yml
     with:
@@ -29,6 +33,7 @@ jobs:
       php-version-base: ${{ matrix.php-version-base }}
       special-release: ${{ matrix.special-release || 'none' }}
       pm-preview: ${{ matrix.pm-preview || false }}
+      runner: ${{ matrix.runner || 'windows-2022' }}
     secrets: inherit
 
   publish-archive-release:
