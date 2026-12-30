@@ -29,6 +29,7 @@ jobs:
       php-version-base: ${{ matrix.php-version-base }}
       special-release: ${{ matrix.special-release || 'none' }}
       pm-preview: ${{ matrix.pm-preview || false }}
+      runner: ${{ matrix.runner || 'windows-2022' }}
     secrets: inherit
 
   publish-archive-release:
